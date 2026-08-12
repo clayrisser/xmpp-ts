@@ -1,48 +1,36 @@
 # @xmpp-ts/vcard
 
-[![GitHub stars](https://img.shields.io/github/stars/codejamninja/vcard.svg?style=social&label=Stars)](https://github.com/codejamninja/xmpp-ts)
+> xmpp vcard-temp profiles
 
-> xmpp vcard
-
-Please ★ this repo if you found it useful ★ ★ ★
+Reads and writes xep-0054 `vcard-temp` profiles on top of
+[`@xmpp/client`](https://www.npmjs.com/package/@xmpp/client).
 
 ## Installation
 
 ```sh
-npm install --save @xmpp-ts/vcard
+pnpm add @xmpp-ts/vcard @xmpp/client
 ```
-
-## Dependencies
-
-- [NodeJS](https://nodejs.org)
 
 ## Usage
 
-[Contribute](https://github.com/codejamninja/xmpp-ts/blob/master/CONTRIBUTING.md) usage docs
+```ts
+import VcardClient from "@xmpp-ts/vcard";
+import { client } from "@xmpp/client";
 
-## Support
+const xmpp = client({ service: "xmpp://localhost:5222" /* ... */ });
+const vcardClient = new VcardClient(xmpp);
 
-Submit an [issue](https://github.com/codejamninja/xmpp-ts/issues/new)
-
-## Screenshots
-
-[Contribute](https://github.com/codejamninja/xmpp-ts/blob/master/CONTRIBUTING.md) a screenshot
-
-## Contributing
-
-Review the [guidelines for contributing](https://github.com/codejamninja/xmpp-ts/blob/master/CONTRIBUTING.md)
+await xmpp.start();
+await vcardClient.set({ fullName: "Alice Example", nickName: "alice" });
+const vcard = await vcardClient.get({ to: "bob@example.com" });
+console.log(vcard?.fullName);
+```
 
 ## Resources
 
-- [RFC-6121: Managing the vcard](https://xmpp.org/rfcs/rfc6121.html#vcard)
-- [XEP-0237: vcard Versioning](https://xmpp.org/extensions/xep-0237.html)
+- [XEP-0054: vcard-temp](https://xmpp.org/extensions/xep-0054.html)
+- [XEP-0153: vCard-Based Avatars](https://xmpp.org/extensions/xep-0153.html)
 
 ## License
 
-[MIT License](https://github.com/codejamninja/xmpp-ts/blob/master/LICENSE)
-
-[Jam Risser](https://codejam.ninja) © 2020
-
-## Credits
-
-- [Jam Risser](https://codejam.ninja) - Author
+[MIT](./LICENSE) © [Clay Risser](https://clayrisser.com)

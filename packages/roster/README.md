@@ -1,36 +1,38 @@
 # @xmpp-ts/roster
 
-[![GitHub stars](https://img.shields.io/github/stars/codejamninja/roster.svg?style=social&label=Stars)](https://github.com/codejamninja/xmpp-ts)
+> xmpp roster management
 
-> xmpp roster
-
-Please ★ this repo if you found it useful ★ ★ ★
+Fetches and mutates the rfc6121 roster and listens for server roster pushes
+on top of [`@xmpp/client`](https://www.npmjs.com/package/@xmpp/client).
 
 ## Installation
 
 ```sh
-npm install --save @xmpp-ts/roster
+pnpm add @xmpp-ts/roster @xmpp/client
 ```
-
-## Dependencies
-
-- [NodeJS](https://nodejs.org)
 
 ## Usage
 
-[Contribute](https://github.com/codejamninja/xmpp-ts/blob/master/CONTRIBUTING.md) usage docs
+```ts
+import RosterClient from "@xmpp-ts/roster";
+import { client } from "@xmpp/client";
 
-## Support
+const xmpp = client({ service: "xmpp://localhost:5222" /* ... */ });
+const rosterClient = new RosterClient(xmpp);
 
-Submit an [issue](https://github.com/codejamninja/xmpp-ts/issues/new)
+rosterClient.on("set", ({ item }) => {
+  console.log("roster updated", item);
+});
 
-## Screenshots
+await xmpp.start();
+const roster = await rosterClient.get();
+await rosterClient.set({ jid: "bob@example.com", name: "Bob", groups: ["friends"] });
+await rosterClient.remove("bob@example.com");
+```
 
-[Contribute](https://github.com/codejamninja/xmpp-ts/blob/master/CONTRIBUTING.md) a screenshot
-
-## Contributing
-
-Review the [guidelines for contributing](https://github.com/codejamninja/xmpp-ts/blob/master/CONTRIBUTING.md)
+Note servers only send roster pushes to sessions that have requested the
+roster at least once (rfc6121 section 2.1.4), so call `get()` after
+connecting.
 
 ## Resources
 
@@ -39,10 +41,4 @@ Review the [guidelines for contributing](https://github.com/codejamninja/xmpp-ts
 
 ## License
 
-[MIT License](https://github.com/codejamninja/xmpp-ts/blob/master/LICENSE)
-
-[Jam Risser](https://codejam.ninja) © 2020
-
-## Credits
-
-- [Jam Risser](https://codejam.ninja) - Author
+[MIT](./LICENSE) © [Clay Risser](https://clayrisser.com)
