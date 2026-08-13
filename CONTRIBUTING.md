@@ -5,32 +5,35 @@ appreciated. This document contains everything needed to get started with your f
 
 ## Contributing Code
 
-We keep the source code on [GitHub](https://www.github.com) and take contributions through
-[GitHub pull requests](https://help.github.com/articles/using-pull-requests).
+The source code lives on [GitLab](https://gitlab.com/bitspur/misc/xmpp-ts) and contributions go
+through merge requests.
 
-For smaller patches and bug fixes just go ahead and either report an issue or submit a pull
+For smaller patches and bug fixes just go ahead and either report an issue or submit a merge
 request.
 
-It is usually a good idea to discuss major changes with the developers, this will help us
+It is usually a good idea to discuss major changes with the developers first, this will help us
 determine whether the contribution would be a good fit for the project and if it is likely to be
-accepted. There's nothing worse than seeing your hard work being rejected because it falls outside
-of the scope of the project.
+accepted.
 
-Make sure your editor respects the [EditorConfig](http://editorconfig.org) configuration file we
-put at the root of the repository.
+### Workflow
 
-We follow [GitHub Flow](http://scottchacon.com/2011/08/31/github-flow.html) as our git workflow of
-choice which boils down to:
+- The `main` branch is always stable.
+- To work on something new, branch off `main` and give the branch a descriptive name.
+- When you are ready, submit a merge request against `main`.
 
-- The `master` branch is always stable and deployable.
-- To work on something new, branch off `master` and give the new branch a descriptive name (e.g.:
-  `sort-packages-by-name`, `issue-32`, etc).
-- Regularly **rebase** that branch against `master` and push your work to a branch with the same
-  name on the server.
-- When you need feedback, help or think you are ready,
-  [submit a pull request](https://help.github.com/articles/using-pull-requests).
-- Once the branch has been merged (or rebased) into `master`, delete it from both your local and
-  remote repository.
+### Development
+
+```sh
+make prepare  # one time machine setup (asdf toolchain + pnpm install)
+make build
+make test     # unit + integration tests (integration needs docker)
+make lint
+make format
+```
+
+Make sure `make lint` and `make test` pass before submitting a merge request, and make sure your
+editor respects the [EditorConfig](http://editorconfig.org) configuration file at the root of the
+repository.
 
 We invite you to follow
 [these guidelines](http://who-t.blogspot.de/2009/12/on-commit-messages.html) to write useful
@@ -41,7 +44,6 @@ responsibility.
 
 ## Reading List
 
-- [GitHub Flow](http://scottchacon.com/2011/08/31/github-flow.html)
 - [Keep a Changelog](http://keepachangelog.com/)
 - [On Commit Messages](http://who-t.blogspot.de/2009/12/on-commit-messages.html)
 - [Semantic Versioning](http://semver.org/)

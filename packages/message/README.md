@@ -1,36 +1,36 @@
 # @xmpp-ts/message
 
-[![GitHub stars](https://img.shields.io/github/stars/codejamninja/message.svg?style=social&label=Stars)](https://github.com/codejamninja/xmpp-ts)
+> xmpp chat messages
 
-> xmpp message
-
-Please ★ this repo if you found it useful ★ ★ ★
+Sends and receives rfc6121 chat messages on top of
+[`@xmpp/client`](https://www.npmjs.com/package/@xmpp/client).
 
 ## Installation
 
 ```sh
-npm install --save @xmpp-ts/message
+pnpm add @xmpp-ts/message @xmpp/client
 ```
-
-## Dependencies
-
-- [NodeJS](https://nodejs.org)
 
 ## Usage
 
-[Contribute](https://github.com/codejamninja/xmpp-ts/blob/master/CONTRIBUTING.md) usage docs
+```ts
+import Jid from "@xmpp-ts/jid";
+import MessageClient from "@xmpp-ts/message";
+import { client } from "@xmpp/client";
 
-## Support
+const xmpp = client({ service: "xmpp://localhost:5222" /* ... */ });
+const messageClient = new MessageClient(xmpp);
 
-Submit an [issue](https://github.com/codejamninja/xmpp-ts/issues/new)
+messageClient.on("message", (message) => {
+  console.log(`${message.from.toString()}: ${message.body}`);
+});
 
-## Screenshots
-
-[Contribute](https://github.com/codejamninja/xmpp-ts/blob/master/CONTRIBUTING.md) a screenshot
-
-## Contributing
-
-Review the [guidelines for contributing](https://github.com/codejamninja/xmpp-ts/blob/master/CONTRIBUTING.md)
+await xmpp.start();
+await messageClient.send({
+  to: new Jid("bob@example.com"),
+  body: "hello bob",
+});
+```
 
 ## Resources
 
@@ -38,10 +38,4 @@ Review the [guidelines for contributing](https://github.com/codejamninja/xmpp-ts
 
 ## License
 
-[MIT License](https://github.com/codejamninja/xmpp-ts/blob/master/LICENSE)
-
-[Jam Risser](https://codejam.ninja) © 2020
-
-## Credits
-
-- [Jam Risser](https://codejam.ninja) - Author
+[MIT](./LICENSE) © [Clay Risser](https://clayrisser.com)

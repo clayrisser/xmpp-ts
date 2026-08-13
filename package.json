@@ -1,25 +1,43 @@
 {
   "name": "xmpp-ts",
-  "description": "cross platform react ui framework",
+  "version": "0.1.0",
   "private": true,
-  "version": "0.0.59",
-  "files": [
-    "packages"
-  ],
-  "scripts": {
-    "bootstrap": "pnpm install",
-    "build": "pnpm run exec -- build",
-    "clean": "pnpm run exec -- clean",
-    "exec": "pnpm recursive --workspace-concurrency=Infinity run --filter={packages}",
-    "expo": "cd packages/atoms && pnpm run expo",
-    "inc": "npm version patch --git=false 2>/dev/null || true && pnpm run exec -- inc",
-    "publish": "pnpm -r publish --filter={packages} --access=public",
-    "purge": "git clean -fXd",
-    "update": "pnpm -r update -L",
-    "web": "cd packages/atoms && pnpm run web"
-  },
+  "description": "cross platform typescript library for xmpp built on xmpp.js",
   "license": "Apache-2.0",
+  "author": {
+    "name": "Clay Risser",
+    "email": "email@clayrisser.com",
+    "url": "https://clayrisser.com"
+  },
+  "type": "module",
+  "scripts": {
+    "build": "turbo run build",
+    "format": "oxfmt .",
+    "lint": "oxfmt --check . && oxlint",
+    "test": "turbo run test/unit",
+    "test/integration": "vitest run --config vitest.integration.config.ts --coverage",
+    "typecheck": "turbo run typecheck"
+  },
   "devDependencies": {
-    "pnpm": "^4.14.2"
-  }
+    "@types/node": "^26.2.0",
+    "@types/xmpp__client": "^0.14.1",
+    "@vitest/coverage-v8": "^4.1.10",
+    "@xmpp-ts/error": "workspace:*",
+    "@xmpp-ts/jid": "workspace:*",
+    "@xmpp-ts/message": "workspace:*",
+    "@xmpp-ts/presence": "workspace:*",
+    "@xmpp-ts/roster": "workspace:*",
+    "@xmpp-ts/types": "workspace:*",
+    "@xmpp-ts/vcard": "workspace:*",
+    "@xmpp/client": "^0.14.0",
+    "oxfmt": "^0.63.0",
+    "oxlint": "^1.78.0",
+    "turbo": "^2.10.9",
+    "typescript": "^7.0.2",
+    "vitest": "^4.1.10"
+  },
+  "engines": {
+    "node": ">=20.10"
+  },
+  "packageManager": "pnpm@10.32.1"
 }

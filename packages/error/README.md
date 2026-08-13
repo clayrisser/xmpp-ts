@@ -1,47 +1,28 @@
 # @xmpp-ts/error
 
-[![GitHub stars](https://img.shields.io/github/stars/codejamninja/error.svg?style=social&label=Stars)](https://github.com/codejamninja/xmpp-ts)
+> typed xmpp stanza errors
 
-> xmpp error
-
-Please ★ this repo if you found it useful ★ ★ ★
+A wrapper around [`@xmpp/error`](https://www.npmjs.com/package/@xmpp/error)
+with an enum of the defined rfc6120 stanza error conditions.
 
 ## Installation
 
 ```sh
-npm install --save @xmpp-ts/error
+pnpm add @xmpp-ts/error @xmpp/error @xmpp/xml
 ```
-
-## Dependencies
-
-- [NodeJS](https://nodejs.org)
 
 ## Usage
 
-[Contribute](https://github.com/codejamninja/xmpp-ts/blob/master/CONTRIBUTING.md) usage docs
+```ts
+import XmppError, { XmppErrorCode } from "@xmpp-ts/error";
 
-## Support
-
-Submit an [issue](https://github.com/codejamninja/xmpp-ts/issues/new)
-
-## Screenshots
-
-[Contribute](https://github.com/codejamninja/xmpp-ts/blob/master/CONTRIBUTING.md) a screenshot
-
-## Contributing
-
-Review the [guidelines for contributing](https://github.com/codejamninja/xmpp-ts/blob/master/CONTRIBUTING.md)
+throw new XmppError(XmppErrorCode.ItemNotFound, "no such contact");
+```
 
 ## Resources
 
-- [XEP-0086: Error Condition Mappings](https://xmpp.org/extensions/xep-0086.html)
+- [RFC-6120: Stanza Errors](https://xmpp.org/rfcs/rfc6120.html#stanzas-error)
 
 ## License
 
-[MIT License](https://github.com/codejamninja/xmpp-ts/blob/master/LICENSE)
-
-[Jam Risser](https://codejam.ninja) © 2020
-
-## Credits
-
-- [Jam Risser](https://codejam.ninja) - Author
+[MIT](./LICENSE) © [Clay Risser](https://clayrisser.com)

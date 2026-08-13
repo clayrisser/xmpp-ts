@@ -1,0 +1,12 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "categories": {
+    "correctness": "error",
+    "suspicious": "warn"
+  },
+  "rules": {
+    "no-unused-vars": "error",
+    "no-underscore-dangle": ["warn", { "allow": ["_local", "_domain", "_resource"] }]
+  },
+  "ignorePatterns": ["**/lib/**", "**/coverage/**", "**/.turbo/**"]
+}

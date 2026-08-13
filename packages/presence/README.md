@@ -1,36 +1,34 @@
 # @xmpp-ts/presence
 
-[![GitHub stars](https://img.shields.io/github/stars/codejamninja/presence.svg?style=social&label=Stars)](https://github.com/codejamninja/xmpp-ts)
+> xmpp presence and subscriptions
 
-> xmpp presence
-
-Please ★ this repo if you found it useful ★ ★ ★
+Broadcasts availability and handles rfc6121 presence subscriptions on top of
+[`@xmpp/client`](https://www.npmjs.com/package/@xmpp/client). Subscription
+requests are answered automatically (configurable via
+`defaultSubscribeResponse`).
 
 ## Installation
 
 ```sh
-npm install --save @xmpp-ts/presence
+pnpm add @xmpp-ts/presence @xmpp/client
 ```
-
-## Dependencies
-
-- [NodeJS](https://nodejs.org)
 
 ## Usage
 
-[Contribute](https://github.com/codejamninja/xmpp-ts/blob/master/CONTRIBUTING.md) usage docs
+```ts
+import PresenceClient, { PresenceShow } from "@xmpp-ts/presence";
+import { client } from "@xmpp/client";
 
-## Support
+const xmpp = client({ service: "xmpp://localhost:5222" /* ... */ });
+const presenceClient = new PresenceClient(xmpp);
 
-Submit an [issue](https://github.com/codejamninja/xmpp-ts/issues/new)
+presenceClient.on("available", (presence) => {
+  console.log(`${presence.from.toString()} is online`);
+});
 
-## Screenshots
-
-[Contribute](https://github.com/codejamninja/xmpp-ts/blob/master/CONTRIBUTING.md) a screenshot
-
-## Contributing
-
-Review the [guidelines for contributing](https://github.com/codejamninja/xmpp-ts/blob/master/CONTRIBUTING.md)
+await xmpp.start();
+await presenceClient.available({ show: PresenceShow.CHAT, status: "hi" });
+```
 
 ## Resources
 
@@ -38,10 +36,4 @@ Review the [guidelines for contributing](https://github.com/codejamninja/xmpp-ts
 
 ## License
 
-[MIT License](https://github.com/codejamninja/xmpp-ts/blob/master/LICENSE)
-
-[Jam Risser](https://codejam.ninja) © 2020
-
-## Credits
-
-- [Jam Risser](https://codejam.ninja) - Author
+[MIT](./LICENSE) © [Clay Risser](https://clayrisser.com)

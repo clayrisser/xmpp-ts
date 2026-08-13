@@ -1,47 +1,30 @@
 # @xmpp-ts/jid
 
-[![GitHub stars](https://img.shields.io/github/stars/codejamninja/jid.svg?style=social&label=Stars)](https://github.com/codejamninja/xmpp-ts)
+> xmpp jid with friendly string parsing
 
-> xmpp jid
-
-Please ★ this repo if you found it useful ★ ★ ★
+A small wrapper around [`@xmpp/jid`](https://www.npmjs.com/package/@xmpp/jid)
+that also accepts full jid strings and plain jid objects in its constructor.
 
 ## Installation
 
 ```sh
-npm install --save @xmpp-ts/jid
+pnpm add @xmpp-ts/jid @xmpp/jid
 ```
-
-## Dependencies
-
-- [NodeJS](https://nodejs.org)
 
 ## Usage
 
-[Contribute](https://github.com/codejamninja/xmpp-ts/blob/master/CONTRIBUTING.md) usage docs
+```ts
+import Jid from "@xmpp-ts/jid";
 
-## Support
-
-Submit an [issue](https://github.com/codejamninja/xmpp-ts/issues/new)
-
-## Screenshots
-
-[Contribute](https://github.com/codejamninja/xmpp-ts/blob/master/CONTRIBUTING.md) a screenshot
-
-## Contributing
-
-Review the [guidelines for contributing](https://github.com/codejamninja/xmpp-ts/blob/master/CONTRIBUTING.md)
+new Jid("alice@example.com").domain; // "example.com"
+new Jid("alice@example.com/mobile").resource; // "mobile"
+new Jid("alice", "example.com", "mobile").toString(); // "alice@example.com/mobile"
+```
 
 ## Resources
 
-- [RFC-6121: Definition of Jabber Identifiers (JIDs)](https://xmpp.org/extensions/xep-0029.html)
+- [XEP-0029: Definition of Jabber Identifiers (JIDs)](https://xmpp.org/extensions/xep-0029.html)
 
 ## License
 
-[MIT License](https://github.com/codejamninja/xmpp-ts/blob/master/LICENSE)
-
-[Jam Risser](https://codejam.ninja) © 2020
-
-## Credits
-
-- [Jam Risser](https://codejam.ninja) - Author
+[MIT](./LICENSE) © [Clay Risser](https://clayrisser.com)
